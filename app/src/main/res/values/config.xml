@@ -1,0 +1,5 @@
+<resources>
+    <!-- Full HTTPS URL including the registration endpoint. An empty value disables upload. -->
+    <string name="registration_url" translatable="false"></string>
+    <string name="channel_id" translatable="false">general</string>
+</resources>

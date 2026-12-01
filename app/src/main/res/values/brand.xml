@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">DK Push Starter</string>
+    <string name="channel_name">일반 알림</string>
+    <string name="channel_description">앱에서 수신한 푸시 메시지</string>
+    <color name="accent">#006C72</color>
+    <color name="surface">#F6FAF9</color>
+    <color name="ink">#172827</color>
+    <style name="StarterTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/surface</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/surface</item>
+    </style>
+</resources>

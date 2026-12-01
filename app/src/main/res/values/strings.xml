@@ -1,0 +1,13 @@
+<resources>
+    <string name="status_heading">푸시 연결 상태</string>
+    <string name="firebase">Firebase</string><string name="token">FCM 토큰</string>
+    <string name="server">서버 등록</string><string name="permission">알림 표시</string>
+    <string name="configured">연결 설정됨</string><string name="unconfigured">설정 필요</string>
+    <string name="available">발급됨</string><string name="waiting">대기 중</string>
+    <string name="registered">등록 완료</string><string name="retry">재시도 대기</string>
+    <string name="rejected">요청 거절 · 서버 설정 확인</string>
+    <string name="allowed">허용됨</string><string name="blocked">꺼짐</string>
+    <string name="manage_notifications">알림 설정</string><string name="refresh">등록 다시 시도</string>
+    <string name="opened">열어 본 알림\n%1$s\n%2$s</string><string name="row">%1$s　·　%2$s</string>
+    <string name="update_title">업데이트</string><string name="update_body">%1$s 항목이 변경되었습니다.</string>
+</resources>

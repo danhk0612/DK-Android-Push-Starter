@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' }
+
+// The starter is installable before its owner registers a Firebase project.
+if (file('google-services.json').isFile()) {
+    apply plugin: 'com.google.gms.google-services'
+}
+android {
+    namespace 'io.github.dkpush.starter'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.dkpush.starter'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    // A release build stays unsigned until its publisher supplies a private key.
+    signingConfigs {
+        if (System.getenv('DK_KEYSTORE')) {
+            publisher {
+                storeFile file(System.getenv('DK_KEYSTORE'))
+                storePassword System.getenv('DK_STORE_PASSWORD')
+                keyAlias System.getenv('DK_KEY_ALIAS')
+                keyPassword System.getenv('DK_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (signingConfigs.findByName('publisher')) signingConfig signingConfigs.publisher
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation platform('com.google.firebase:firebase-bom:34.6.0')
+    implementation 'com.google.firebase:firebase-messaging'
+    implementation 'androidx.work:work-runtime:2.10.5'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+}
