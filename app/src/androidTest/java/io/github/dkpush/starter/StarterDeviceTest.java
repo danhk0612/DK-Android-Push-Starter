@@ -1,6 +1,9 @@
 package io.github.dkpush.starter;
 
 import android.app.NotificationManager;
+import android.app.Instrumentation;
+import io.github.dkpush.starter.feature.MainActivity;
+import java.util.concurrent.atomic.AtomicBoolean;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -68,20 +71,29 @@ public class StarterDeviceTest {
         }
     }
     @Test public void launcherDisplaysMixedMessageAndReturnsHomeForUnknownAction() {
-        Intent launch = new Intent(c, io.github.dkpush.starter.feature.MainActivity.class)
-            .setAction(Intent.ACTION_MAIN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+        Intent launch = new Intent(c, MainActivity.class).setAction(Intent.ACTION_MAIN)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)
             .putExtra("body", "Mixed test body").putExtra("id", "example");
-        try (androidx.test.core.app.ActivityScenario<io.github.dkpush.starter.feature.MainActivity> scenario =
-                 androidx.test.core.app.ActivityScenario.launch(launch)) {
-            scenario.onActivity(activity -> {
+        MainActivity activity = (MainActivity) instrumentation.startActivitySync(launch);
+        try {
+            AtomicBoolean showedMessage = new AtomicBoolean();
+            instrumentation.runOnMainSync(() -> {
                 android.widget.TextView detail = activity.findViewById(R.id.detail);
-                assertTrue(detail.getText().toString().contains("Mixed test body"));
-                activity.startActivity(new Intent(activity, activity.getClass())
+                showedMessage.set(detail.getText().toString().contains("Mixed test body"));
+                activity.startActivity(new Intent(activity, MainActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra("body","unused").putExtra("action","unknown"));
             });
-            InstrumentationRegistry.getInstrumentation().waitForIdleSync();
-            scenario.onActivity(activity -> assertEquals(android.view.View.GONE,
-                activity.findViewById(R.id.detail).getVisibility()));
+            assertTrue(showedMessage.get());
+            AtomicBoolean home = new AtomicBoolean();
+            for (int i = 0; i < 50 && !home.get(); i++) {
+                instrumentation.runOnMainSync(() -> home.set(
+                    activity.findViewById(R.id.detail).getVisibility() == android.view.View.GONE));
+                if (!home.get()) android.os.SystemClock.sleep(100);
+            }
+            assertTrue("A second tap must route the visible activity to home", home.get());
+        } finally {
+            instrumentation.runOnMainSync(activity::finish);
         }
     }
     @Test public void localAndSystemClicksUseSameSafeAction() {
