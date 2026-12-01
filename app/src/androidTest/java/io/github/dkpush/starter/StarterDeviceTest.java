@@ -67,6 +67,23 @@ public class StarterDeviceTest {
             manager.cancel(id,1);
         }
     }
+    @Test public void launcherDisplaysMixedMessageAndReturnsHomeForUnknownAction() {
+        Intent launch = new Intent(c, io.github.dkpush.starter.feature.MainActivity.class)
+            .setAction(Intent.ACTION_MAIN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .putExtra("body", "Mixed test body").putExtra("id", "example");
+        try (androidx.test.core.app.ActivityScenario<io.github.dkpush.starter.feature.MainActivity> scenario =
+                 androidx.test.core.app.ActivityScenario.launch(launch)) {
+            scenario.onActivity(activity -> {
+                android.widget.TextView detail = activity.findViewById(R.id.detail);
+                assertTrue(detail.getText().toString().contains("Mixed test body"));
+                activity.startActivity(new Intent(activity, activity.getClass())
+                    .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra("body","unused").putExtra("action","unknown"));
+            });
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+            scenario.onActivity(activity -> assertEquals(android.view.View.GONE,
+                activity.findViewById(R.id.detail).getVisibility()));
+        }
+    }
     @Test public void localAndSystemClicksUseSameSafeAction() {
         Intent system = new Intent(Intent.ACTION_MAIN).putExtra("body","system data").putExtra("id","42");
         assertEquals("42",TapRouter.messageToOpen(c,system).id());
