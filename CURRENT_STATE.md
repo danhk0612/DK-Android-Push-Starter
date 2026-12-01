@@ -14,6 +14,7 @@ FCM 수신 서비스, 토큰 발급/갱신, 설치·회원 등록 워커, JSON H
 | 포크 변경 | 별도 복제본에서 이름, ID, 색상, body 키, 유형, 액션 분기를 변경. 단위 테스트와 디버그 빌드 성공. APK에서 새 ID와 이름 확인. |
 | GitHub Actions | [빌드·Lint·기기 테스트 워크플로 성공](https://github.com/danhk0612/DK-Android-Push-Starter/actions/runs/46648342374). [디버그 APK 아티팩트](https://github.com/danhk0612/DK-Android-Push-Starter/actions/runs/46648342374/artifacts/15489525675). |
 | 계측 테스트 | GitHub Actions의 Android 8.0(API 26) 및 Android 15(API 35) 에뮬레이터에서 각각 5/5 성공. 미설정 실행/채널, 설치·회원·토큰 회전 및 오래된 응답, 알림 교체, 클릭 해석, 실행 중 화면 이동을 검증했다. FCM 서버에서 보낸 메시지는 사용하지 않았다. |
+| 로컬 소프트웨어 에뮬레이터 | API 35에서 디버그 APK 설치와 최초 화면 실행 성공. 로컬 계측 프로세스가 종료되어 이 환경의 계측 결과와 권한 거부/재허용 화면은 미확인. 위 5/5 결과는 GitHub Actions 에뮬레이터에서 확인했다. |
 | 실제 FCM 및 운영 서버 | 개발용 Firebase 설정, 실기기 및 서비스 서버 연결 전. 실제 토큰, 백그라운드 전달, 운영 세션 연결 미검증. |
 
 ## 기기·서버 연결에 필요한 값
