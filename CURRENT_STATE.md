@@ -15,7 +15,19 @@ FCM 수신 서비스, 토큰 발급/갱신, 설치·회원 등록 워커, JSON H
 | GitHub Actions | [빌드·Lint·기기 테스트 워크플로 성공](https://github.com/danhk0612/DK-Android-Push-Starter/actions/runs/46648342374). [디버그 APK 아티팩트](https://github.com/danhk0612/DK-Android-Push-Starter/actions/runs/46648342374/artifacts/15489525675). |
 | 계측 테스트 | GitHub Actions의 Android 8.0(API 26) 및 Android 15(API 35) 에뮬레이터에서 각각 5/5 성공. 미설정 실행/채널, 설치·회원·토큰 회전 및 오래된 응답, 알림 교체, 클릭 해석, 실행 중 화면 이동을 검증했다. FCM 서버에서 보낸 메시지는 사용하지 않았다. |
 | 로컬 소프트웨어 에뮬레이터 | API 35에서 디버그 APK 설치와 최초 화면 실행 성공. 로컬 계측 프로세스가 종료되어 이 환경의 계측 결과와 권한 거부/재허용 화면은 미확인. 위 5/5 결과는 GitHub Actions 에뮬레이터에서 확인했다. |
-| 실제 FCM 및 운영 서버 | 개발용 Firebase 설정, 실기기 및 서비스 서버 연결 전. 실제 토큰, 백그라운드 전달, 운영 세션 연결 미검증. |
+| 실제 FCM 및 테스트 NAS | 2026-12-04 Windows 실기기 검증 보고. SM-S911N(Android 17)에서 토큰 등록 후 재등록해도 같은 등록 ID 한 건 유지. 운영 회원 세션은 별도 검증 대상. |
+
+### 실기기 수신 결과 (Windows 테스트 보고)
+
+| 조건 | 관찰 결과 |
+|---|---|
+| 백그라운드 notification | 알림 표시, 탭 후 앱 홈 진입 |
+| data · 앱 활성 / 백그라운드 / 일반 프로세스 종료 | 세 상태 모두 알림 표시, 탭 후 해당 메시지 상세 진입. 설정에서 강제 중지한 경우는 이 결과에 포함하지 않음 |
+| 백그라운드 mixed | 시스템 알림 표시, 탭한 메시지와 상세 화면 ID 일치 |
+| 알림 권한 거부 후 data | FCM 발송 접수. 20초 동안 화면 알림 0건. 기기 내부 수신 여부 미확인 |
+| 권한 재허용 후 새 data | 알림 표시, 탭 후 상세 진입 |
+
+테스트 NAS의 HTTPS 등록 API는 허용된 네트워크에서 접근됐고 외부 요청에는 403을 반환했다. Windows에서 단위 테스트 9개, 디버그 Lint, 디버그·릴리스 빌드 통과를 보고했다.
 
 ## 기기·서버 연결에 필요한 값
 
@@ -30,6 +42,6 @@ FCM 수신 서비스, 토큰 발급/갱신, 설치·회원 등록 워커, JSON H
 - 개발 APK는 Actions의 **starter-debug-apk** 또는 로컬 `app/build/outputs/apk/debug/app-debug.apk`에서 얻는다. 디버그 키는 빌드 환경마다 달라질 수 있다.
 - 정식 배포자는 자체 APK 서명 keystore를 안전하게 보관한다. `DK_KEYSTORE`(절대 경로), `DK_STORE_PASSWORD`, `DK_KEY_ALIAS`, `DK_KEY_PASSWORD`를 로컬 환경변수로 주입하고 `./gradlew assembleRelease`를 실행한다. Android Studio의 Generate Signed Bundle / APK도 사용할 수 있다. 키를 지정하지 않으면 `app-release-unsigned.apk`가 생성된다.
 - 서명한 파일은 `app/build/outputs/apk/release/app-release.apk`에서 확인하고 SDK Build Tools의 `apksigner verify --verbose --print-certs <apk>` 및 실제 설치·업데이트를 확인한다. 동일 앱 업데이트에는 기존 배포키와 더 큰 versionCode가 필요하다.
-- 정식 Release 조건은 요구된 테스트·기기 수신 검증, 배포 서명, 버전 일치, 공개 APK에 운영 비밀정보가 없음을 확인하는 것이다. 충족 시 검증한 커밋에 버전 태그를 생성하고 APK와 SHA-256, 실제 검증 범위를 Release에 첨부한다. 현재 정식 Release는 이 조건의 외부 검증을 기다리고 있다.
+- 정식 Release 조건은 요구된 테스트·기기 수신 검증, 배포 서명, 버전 일치, 공개 APK에 운영 비밀정보가 없음을 확인하는 것이다. 충족 시 검증한 커밋에 버전 태그를 생성하고 APK와 SHA-256, 실제 검증 범위를 Release에 첨부한다. 실기기 FCM 검증은 완료했다. 공개용 기본 설정으로 만든 릴리스 APK의 배포키 서명·설치 확인 및 게시가 남았다.
 
-실기기 준비용 PHP 등록 API를 로컬에서 실행해 최초·중복 등록, 토큰 교체, 회원 해제, 이전 revision 무시 및 오류 응답을 확인했다. 발송 CLI의 세 메시지 종류는 미리보기까지 확인했다. [Windows Codex 실기기 인계](tools/device-test/README.md)
+실기기 준비용 PHP 등록 API를 로컬에서 실행해 최초·중복 등록, 토큰 교체, 회원 해제, 이전 revision 무시 및 오류 응답을 확인했다. 준비 단계에서는 발송 CLI 세 종류의 미리보기를 확인했고, 실제 전달 결과는 위 실기기 표에 기록했다. [Windows Codex 실기기 인계](tools/device-test/README.md)
