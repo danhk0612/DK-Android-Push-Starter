@@ -31,3 +31,5 @@ FCM 수신 서비스, 토큰 발급/갱신, 설치·회원 등록 워커, JSON H
 - 정식 배포자는 자체 APK 서명 keystore를 안전하게 보관한다. `DK_KEYSTORE`(절대 경로), `DK_STORE_PASSWORD`, `DK_KEY_ALIAS`, `DK_KEY_PASSWORD`를 로컬 환경변수로 주입하고 `./gradlew assembleRelease`를 실행한다. Android Studio의 Generate Signed Bundle / APK도 사용할 수 있다. 키를 지정하지 않으면 `app-release-unsigned.apk`가 생성된다.
 - 서명한 파일은 `app/build/outputs/apk/release/app-release.apk`에서 확인하고 SDK Build Tools의 `apksigner verify --verbose --print-certs <apk>` 및 실제 설치·업데이트를 확인한다. 동일 앱 업데이트에는 기존 배포키와 더 큰 versionCode가 필요하다.
 - 정식 Release 조건은 요구된 테스트·기기 수신 검증, 배포 서명, 버전 일치, 공개 APK에 운영 비밀정보가 없음을 확인하는 것이다. 충족 시 검증한 커밋에 버전 태그를 생성하고 APK와 SHA-256, 실제 검증 범위를 Release에 첨부한다. 현재 정식 Release는 이 조건의 외부 검증을 기다리고 있다.
+
+실기기 준비용 PHP 등록 API를 로컬에서 실행해 최초·중복 등록, 토큰 교체, 회원 해제, 이전 revision 무시 및 오류 응답을 확인했다. 발송 CLI의 세 메시지 종류는 미리보기까지 확인했다. [Windows Codex 실기기 인계](tools/device-test/README.md)

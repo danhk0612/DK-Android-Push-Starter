@@ -35,3 +35,5 @@
 코드 변경을 main에 push하거나 PR을 열면 **Actions → Android APK**가 단위 테스트, Lint와 빌드를 실행합니다. API 26과 35 에뮬레이터에서 기기 테스트도 별도로 실행합니다. 수동 실행도 가능합니다. 성공한 실행의 **starter-debug-apk**에서 디버그 서명된 설치 파일을 받으세요. 개발 PC와 CI가 서로 다른 디버그 키를 쓰면 덮어 설치할 수 없습니다. 기존 설치 데이터를 보존해야 한다면 같은 키로 빌드하세요.
 
 [MIT License](LICENSE)
+
+실제 휴대폰 검증용 PHP 등록 API, 발송 CLI 및 Windows 실행 순서는 [실기기 테스트 안내](tools/device-test/README.md)에 있습니다.
