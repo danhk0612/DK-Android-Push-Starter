@@ -2,6 +2,15 @@
 
 아래 경로는 저장소 루트 기준이다. Java 패키지 경로의 공통 시작점은 `app/src/main/java/io/github/dkpush/starter/`다.
 
+## 첫 설정
+
+1. 새 앱의 Application ID를 정하고 아래 표에서 이름과 아이콘을 바꾼다. Application ID만 변경할 때는 기존 Java 패키지를 그대로 사용할 수 있다.
+2. Firebase 콘솔에서 같은 Application ID로 Android 앱을 등록하고 클라이언트 설정을 `app/google-services.json`에 둔다. Starter에 FCM SDK가 포함되어 있어 콘솔의 Gradle 예제를 다시 추가할 필요가 없다.
+3. 설치별 발송에는 자체 HTTPS 등록 API를 연결한다. 비회원 앱은 기본 `memberId: null`을 사용한다. 회원 앱은 로그인·계정 전환·로그아웃 시 등록을 갱신하고 서버에서 세션을 검증한다. [요청·응답과 인증 예제](SERVER_INTEGRATION.md)
+4. 발송용 서비스 계정 키(예: `sender.json`)는 발송 서버 또는 테스트 PC의 저장소 밖에 둔다. Android 앱에 필요한 Firebase 파일은 클라이언트 설정이다. APK 배포에는 포크 소유자의 별도 서명 키를 사용하고 백업한다.
+
+## 변경 위치
+
 | 변경 항목 | 수정 위치 및 확인 방법 |
 |---|---|
 | 설치되는 앱의 ID | `app/build.gradle`의 `applicationId`. Firebase 콘솔 앱 패키지와 정확히 일치시킨다. 서버 `appId`는 런타임 패키지에서 자동으로 얻는다. |
